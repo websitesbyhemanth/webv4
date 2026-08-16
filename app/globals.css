@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: var(--sg);
+  --font-body: var(--inter);
+  --font-mono: var(--jbm);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #07070b;
+  color: #e3e5ea;
+  font-family: var(--font-body), sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: #2f6fed;
+  color: #f3f4f7;
+}
+
+/* Blueprint grid background, used sparingly as the signature texture */
+.bp-grid {
+  background-image:
+    linear-gradient(rgba(91, 140, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 140, 255, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bp-grid-fade {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 90%);
+}
+
+/* Gradient text matching the logo's silver-to-blue sweep */
+.text-silverblue {
+  background: linear-gradient(90deg, #f3f4f7 0%, #c7ccd6 28%, #5b8cff 70%, #2f6fed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-metal {
+  background: linear-gradient(180deg, #f3f4f7 0%, #a3a9b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Corner-bracket panel — echoes blueprint/architectural drafting marks */
+.bp-card {
+  position: relative;
+  border: 1px solid #1c1e29;
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0));
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;
+}
+
+.bp-card::before,
+.bp-card::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #5b8cff;
+  opacity: 0;
+  transition: opacity 0.35s ease, width 0.35s ease, height 0.35s ease;
+}
+
+.bp-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.bp-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.bp-card:hover {
+  border-color: #2a2d3d;
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -25px rgba(47,111,237,0.35);
+}
+
+.bp-card:hover::before,
+.bp-card:hover::after {
+  opacity: 1;
+  width: 22px;
+  height: 22px;
+}
+
+/* Underline-draw hover for nav / text links */
+.link-draw {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-draw::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #5b8cff, #c7ccd6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+.link-draw:hover::after {
+  transform: scaleX(1);
+}
+
+/* Primary CTA button with sheen sweep on hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.35) 45%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  z-index: 1;
+}
+
+.btn-primary:hover::before {
+  transform: translateX(120%);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: #5b8cff;
+}
+
+.section-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #1c1e29, transparent);
+}
